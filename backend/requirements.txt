@@ -2,6 +2,7 @@ fastapi==0.115.0
 uvicorn[standard]==0.32.0
 python-multipart==0.0.12
 pandas==2.2.3
+langchain-core==0.3.83
 langgraph==0.2.55
 langchain-groq==0.2.1
 tavily-python==0.5.0
@@ -9,3 +10,4 @@ beautifulsoup4==4.12.3
 httpx==0.28.1
 python-dotenv==1.0.1
 lxml==5.3.0
+

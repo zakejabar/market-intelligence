@@ -7,7 +7,7 @@ Tool functions for AMI agent:
 import os
 import re
 import httpx
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Any
 from tavily import TavilyClient
 from bs4 import BeautifulSoup
 from langchain_groq import ChatGroq
@@ -16,13 +16,11 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
-# Initialize clients
+# Initialize Tavily client
 tavily_client = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
-groq_llm = ChatGroq(
-    api_key=os.getenv("GROQ_API_KEY"),
-    model="llama-3.3-70b-versatile",  # Fast and capable
-    temperature=0.7
-)
+
+# Groq will be initialized when needed (lazy loading to avoid import conflicts)
+
 
 
 async def tavily_search(query: str, max_results: int = 5) -> List[Dict]:
@@ -148,7 +146,7 @@ async def generate_with_groq(prompt: str, temperature: float = 0.7) -> str:
         return f"Error generating response: {str(e)}"
 
 
-async def extract_prices_from_search(item_name: str) -> Dict[str, any]:
+async def extract_prices_from_search(item_name: str) -> Dict[str, Any]:
     """
     Search for an item and extract prices from multiple sources
     

@@ -5,7 +5,7 @@ import asyncio
 import csv
 import io
 from uuid import uuid4
-from typing import List, Dict
+from typing import List, Dict, Any
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -59,7 +59,7 @@ class ReportResponse(BaseModel):
     overall_report: str
     audit_results: List[Dict]
     negotiation_drafts: Dict[str, str]
-    summary: Dict[str, any]
+    summary: Dict[str, Any]
     failed_items: List[str]
     errors: List[str]
 
