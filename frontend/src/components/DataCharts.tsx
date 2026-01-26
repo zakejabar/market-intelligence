@@ -1,6 +1,7 @@
 'use client';
 
 import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import type { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 import type { AuditResult } from '@/types';
 
 interface DataChartsProps {
@@ -38,6 +39,11 @@ export default function DataCharts({ auditResults, summary }: DataChartsProps) {
 
     const COLORS = ['#ff4444', '#ffd700', '#00ff88', '#00d4ff', '#9f7aea'];
 
+    const formatCurrency = (value: ValueType | undefined) => {
+        if (typeof value !== 'number') return '';
+        return `Rp ${value.toLocaleString()}`;
+    };
+
     return (
         <div className="charts-container">
             {/* Bar Chart */}
@@ -64,7 +70,7 @@ export default function DataCharts({ auditResults, summary }: DataChartsProps) {
                                 borderRadius: '4px',
                                 color: '#e0e0e0'
                             }}
-                            formatter={(value: number) => `Rp ${value.toLocaleString()}`}
+                            formatter={formatCurrency}
                         />
                         <Legend />
                         <Bar dataKey="PO Price" fill="#ff4444" />
@@ -88,7 +94,9 @@ export default function DataCharts({ auditResults, summary }: DataChartsProps) {
                             cx="50%"
                             cy="50%"
                             outerRadius={80}
-                            label={({ name, percent }) => `${name} (${(percent * 100).toFixed(0)}%)`}
+                            label={({ name, percent }: { name?: string; percent?: number }) =>
+                                `${name || 'Unknown'} (${((percent || 0) * 100).toFixed(0)}%)`
+                            }
                         >
                             {pieData.map((entry, index) => (
                                 <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -101,7 +109,7 @@ export default function DataCharts({ auditResults, summary }: DataChartsProps) {
                                 borderRadius: '4px',
                                 color: '#e0e0e0'
                             }}
-                            formatter={(value: number) => `Rp ${value.toLocaleString()}`}
+                            formatter={formatCurrency}
                         />
                     </PieChart>
                 </ResponsiveContainer>
