@@ -10,8 +10,14 @@ import httpx
 from typing import List, Dict, Optional, Any
 from tavily import TavilyClient
 from bs4 import BeautifulSoup
-from langchain_groq import ChatGroq
 from dotenv import load_dotenv
+
+# Monkey patch for legacy libraries trying to access langchain.debug
+import langchain
+if not hasattr(langchain, "debug"):
+    langchain.debug = False
+
+from langchain_groq import ChatGroq
 
 # Load environment variables
 load_dotenv()
